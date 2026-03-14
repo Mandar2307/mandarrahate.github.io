@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mandar Rahate — Salesforce Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1528;
+    --bg3: #151c35;
+    --accent: #4f8ef7;
+    --accent2: #7c5cfc;
+    --accent3: #00d4aa;
+    --text: #e8eaf0;
+    --text2: #8b92a8;
+    --text3: #555e7a;
+    --card: #111827;
+    --border: rgba(79,142,247,0.15);
+    --glow: rgba(79,142,247,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(79,142,247,0.5);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9998;
+    transition: transform 0.3s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text2); font-size: 0.875rem; font-weight: 400;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    padding: 0.5rem 1.25rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); color: #fff; }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; top: 40%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,92,252,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 780px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    border-radius: 100px;
+    font-size: 0.8rem; color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .line2 { color: var(--accent); display: block; }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--text2);
+    margin: 1.5rem 0 2.5rem;
+    max-width: 560px; line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #fff; border: none;
+    border-radius: 8px; font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; cursor: none;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: #3a7de8; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(79,142,247,0.35); }
+  .btn-secondary {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400; cursor: none;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--text); line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--text3); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* Floating cert badges */
+  .hero-badges {
+    position: absolute; right: 4rem; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1rem;
+    animation: fadeLeft 0.8s 0.5s ease both;
+  }
+  .cert-badge {
+    padding: 0.75rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.8rem; color: var(--text2);
+    display: flex; align-items: center; gap: 0.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cert-badge:hover { border-color: var(--accent); transform: translateX(-4px); }
+  .cert-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; }
+  .cert-icon.blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+  .cert-icon.purple { background: rgba(124,92,252,0.15); color: var(--accent2); }
+  .cert-icon.green { background: rgba(0,212,170,0.15); color: var(--accent3); }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeLeft { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:translateX(0); } }
+
+  /* ABOUT */
+  .about { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em;
+    text-transform: uppercase; font-weight: 500;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-tag::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+  .about-text p { color: var(--text2); line-height: 1.8; margin-bottom: 1.25rem; font-weight: 300; font-size: 1.025rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .skill-chip {
+    padding: 0.65rem 1rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.82rem; color: var(--text2);
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .skill-chip::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+  .skill-chip:hover { border-color: var(--accent); color: var(--text); background: rgba(79,142,247,0.06); }
+
+  /* EXPERIENCE */
+  .experience { padding: 7rem 4rem; background: var(--bg2); }
+  .experience-inner { max-width: 1200px; margin: 0 auto; }
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+  .timeline-item {
+    padding: 0 0 3rem 2.5rem;
+    position: relative;
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-dot {
+    position: absolute; left: -5px; top: 6px;
+    width: 11px; height: 11px;
+    background: var(--accent); border-radius: 50%;
+    border: 2px solid var(--bg2);
+    box-shadow: 0 0 12px rgba(79,142,247,0.6);
+  }
+  .timeline-period { font-size: 0.78rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .timeline-role { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .timeline-company { font-size: 0.9rem; color: var(--text2); margin-bottom: 1rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .project-tag {
+    padding: 0.25rem 0.75rem;
+    background: rgba(79,142,247,0.08);
+    border: 1px solid rgba(79,142,247,0.2);
+    border-radius: 100px;
+    font-size: 0.75rem; color: var(--accent);
+  }
+  .timeline-desc { color: var(--text2); font-size: 0.9rem; line-height: 1.7; font-weight: 300; }
+
+  /* PROJECTS */
+  .projects { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s, box-shadow 0.3s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(79,142,247,0.06), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: rgba(79,142,247,0.4); box-shadow: 0 8px 32px rgba(79,142,247,0.12); }
+  .project-card:hover::before { opacity: 1; }
+  .project-domain {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--accent3); margin-bottom: 0.75rem; font-weight: 500;
+  }
+  .project-name { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .project-desc { font-size: 0.855rem; color: var(--text2); line-height: 1.65; font-weight: 300; margin-bottom: 1.25rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-tag {
+    padding: 0.2rem 0.6rem;
+    background: var(--bg3);
+    border-radius: 4px;
+    font-size: 0.72rem; color: var(--text3);
+  }
+  .project-card:hover .tech-tag { color: var(--text2); }
+
+  /* CERTIFICATIONS */
+  .certifications { padding: 7rem 4rem; background: var(--bg2); }
+  .certifications-inner { max-width: 1200px; margin: 0 auto; }
+  .certs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    text-align: center; transition: all 0.3s;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+  }
+  .cert-card.visible { opacity: 1; transform: translateY(0); }
+  .cert-card:hover { border-color: rgba(79,142,247,0.4); transform: translateY(-4px); }
+  .cert-icon-lg {
+    width: 56px; height: 56px;
+    border-radius: 14px; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 800;
+  }
+  .cert-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .cert-id { font-size: 0.75rem; color: var(--text3); }
+
+  /* CONTACT */
+  .contact { padding: 7rem 4rem; max-width: 800px; margin: 0 auto; text-align: center; }
+  .contact-glow {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 300px;
+    background: radial-gradient(circle, rgba(79,142,247,0.1) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .contact h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; position: relative; z-index: 1; }
+  .contact p { color: var(--text2); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; position: relative; z-index: 1; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .contact-link {
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px; font-size: 0.9rem;
+    text-decoration: none; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; display: flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .contact-link.primary { background: var(--accent); color: #fff; }
+  .contact-link.primary:hover { background: #3a7de8; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(79,142,247,0.35); }
+  .contact-link.secondary { border: 1px solid var(--border); color: var(--text2); }
+  .contact-link.secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--text3); font-size: 0.8rem;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-badges { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .about { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .experience { padding: 4rem 1.5rem; }
+    .projects { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .certifications { padding: 4rem 1.5rem; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .contact { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">MR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:mandarrahate.sfdc@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for new opportunities</div>
+    <h1>Mandar<br><span class="line2">Rahate</span></h1>
+    <p class="hero-sub">
+      <strong>Salesforce Certified Developer</strong> with 4+ years building scalable CRM solutions across Sales Cloud, Service Cloud & Field Service Lightning — delivering <strong>8+ enterprise projects</strong> across Aviation, Healthcare, HR & more.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">8<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">90<span>%+</span></div>
+        <div class="stat-label">Apex Code Coverage</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>x</span></div>
+        <div class="stat-label">SF Certified</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="cert-badge">
+      <div class="cert-icon blue">PD1</div>
+      <div>
+        <div style="color:var(--text);font-size:0.82rem;font-weight:500">Platform Developer I</div>
+        <div style="font-size:0.72rem">Salesforce Certified</div>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <div class="cert-icon purple">DC</div>
+      <div>
+        <div style="color:var(--text);font-size:0.82rem;font-weight:500">Data Cloud Consultant</div>
+        <div style="font-size:0.72rem">Salesforce Certified</div>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <div class="cert-icon green">AI</div>
+      <div>
+        <div style="color:var(--text);font-size:0.82rem;font-weight:500">AI Associate</div>
+        <div style="font-size:0.72rem">Salesforce Certified</div>
+      </div>
+    </div>
+    <div class="cert-badge">
+      <div class="cert-icon blue">★★</div>
+      <div>
+        <div style="color:var(--text);font-size:0.82rem;font-weight:500">Double Star Ranger</div>
+        <div style="font-size:0.72rem">103,275 pts · 15X Badges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">Who I Am</div>
+  <h2 class="section-title">Turning business problems<br>into Salesforce solutions</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>Salesforce Certified Platform Developer</strong> based in Nagpur, India, with 4+ years of experience delivering end-to-end Salesforce implementations for enterprise clients across diverse industries.</p>
+      <p>I've worked on everything from <strong>digitizing AIR India's passenger helpdesk</strong> using Service Cloud to <strong>building Field Service Lightning workflows</strong> for plumbing and electrical teams — and everything in between.</p>
+      <p>What drives me is building things that actually work in production — clean Apex, performant LWC components, reliable integrations, and automation that runs without human intervention.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-chip">Apex & Triggers</div>
+      <div class="skill-chip">Lightning Web Components</div>
+      <div class="skill-chip">Sales Cloud</div>
+      <div class="skill-chip">Service Cloud</div>
+      <div class="skill-chip">Field Service Lightning</div>
+      <div class="skill-chip">REST API Integration</div>
+      <div class="skill-chip">Flows & Automation</div>
+      <div class="skill-chip">Visualforce Pages</div>
+      <div class="skill-chip">SOQL / SOSL</div>
+      <div class="skill-chip">Data Loader</div>
+      <div class="skill-chip">Git & VS Code</div>
+      <div class="skill-chip">Agile / Scrum</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="experience-inner">
+    <div class="section-tag">Where I've Worked</div>
+    <h2 class="section-title">Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">April 2025 — Present</div>
+        <div class="timeline-role">Salesforce Developer</div>
+        <div class="timeline-company">Dean Infotech Pvt. Ltd., Nagpur</div>
+        <div class="project-tags">
+          <span class="project-tag">FSL</span>
+          <span class="project-tag">Healthcare</span>
+          <span class="project-tag">HR Management</span>
+          <span class="project-tag">REST API Integration</span>
+          <span class="project-tag">Sales Cloud</span>
+        </div>
+        <div class="timeline-desc">Delivering multiple concurrent Salesforce projects across Field Service Lightning, Healthcare (Praxis), HR automation (Tri HR), full org setup (Clean Corp), and a live two-way REST API integration with Inspectpoint for ICN — a fire alarm services company. Managing 50–200 daily FSL field jobs and syncing 1,000–5,000 inspection records in real time.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">January 2023 — April 2025</div>
+        <div class="timeline-role">Salesforce Developer</div>
+        <div class="timeline-company">Maxify Digital Labs Pvt. Ltd., Noida</div>
+        <div class="project-tags">
+          <span class="project-tag">Service Cloud</span>
+          <span class="project-tag">Sales Cloud</span>
+          <span class="project-tag">Aviation</span>
+          <span class="project-tag">Entertainment</span>
+          <span class="project-tag">LWC</span>
+        </div>
+        <div class="timeline-desc">Led Salesforce development for AIR India Franchise — implementing Email-to-Case, Web-to-Case, SLA Entitlements across 5+ service tiers, Google Maps LWC tracking, and 90%+ Apex code coverage. Also delivered Sales Cloud for MGM Studios to manage event bookings and entertainment data.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-period">July 2021 — July 2022</div>
+        <div class="timeline-role">Salesforce Developer (Apprenticeship)</div>
+        <div class="timeline-company">CS Cloud, Nagpur</div>
+        <div class="project-tags">
+          <span class="project-tag">Sales Cloud</span>
+          <span class="project-tag">E-Commerce</span>
+          <span class="project-tag">Data Management</span>
+        </div>
+        <div class="timeline-desc">Worked on Salesforce Sales Cloud for Naykaa — India's leading beauty e-commerce platform. Led data cleansing for 10,000+ customer records, customized page layouts and workflows, and collaborated cross-functionally with Sales, Marketing, and IT teams.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-tag">What I've Built</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-domain">Aviation · Service Cloud</div>
+      <div class="project-name">AIR India Helpdesk</div>
+      <div class="project-desc">Full Service Cloud implementation for AIR India Franchise — Email-to-Case, Web-to-Case, SLA escalation matrix across 5+ service tiers, Google Maps LWC check-in tracking, and 90%+ code coverage.</div>
+      <div class="project-tech">
+        <span class="tech-tag">Service Cloud</span><span class="tech-tag">LWC</span><span class="tech-tag">Apex</span><span class="tech-tag">Entitlements</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-domain">Field Services · FSL</div>
+      <div class="project-name">Frigoo Glass FSL</div>
+      <div class="project-desc">End-to-end FSL implementation for plumbing & electrical services — managing 50–200 daily jobs with Work Orders, Dispatcher Console, FSL Mobile, and SRS auto-scheduling across 20+ field technicians.</div>
+      <div class="project-tech">
+        <span class="tech-tag">FSL</span><span class="tech-tag">Work Orders</span><span class="tech-tag">SRS</span><span class="tech-tag">LWC</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-domain">Fire Safety · REST API</div>
+      <div class="project-name">ICN × Inspectpoint Sync</div>
+      <div class="project-desc">Two-way REST API integration between Salesforce and Inspectpoint for real-time bidirectional sync of 1,000–5,000 inspection records. Built Apex callout + inbound REST services with retry logic and error handling.</div>
+      <div class="project-tech">
+        <span class="tech-tag">REST API</span><span class="tech-tag">Apex</span><span class="tech-tag">Sales Cloud</span><span class="tech-tag">Integration</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-domain">Healthcare · Visualforce</div>
+      <div class="project-name">Praxis Patient Report</div>
+      <div class="project-desc">Custom Visualforce Page report for 500+ active patient records showing treatment status, prescribed medicines, and care details — eliminating manual lookups for clinical staff. Built on Phase 2 of existing platform.</div>
+      <div class="project-tech">
+        <span class="tech-tag">Visualforce</span><span class="tech-tag">Apex</span><span class="tech-tag">Sales Cloud</span><span class="tech-tag">Healthcare</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-domain">HR Management · Automation</div>
+      <div class="project-name">Tri HR Email Automation</div>
+      <div class="project-desc">Schedulable Apex class sending monthly emails to 200+ employees on the 1st of each month, with intelligent weekend-skip logic to auto-delay to next working day — ensuring 100% on-time delivery.</div>
+      <div class="project-tech">
+        <span class="tech-tag">Schedulable Apex</span><span class="tech-tag">Email Services</span><span class="tech-tag">Sales Cloud</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-domain">Cleaning Services · Full Setup</div>
+      <div class="project-name">Clean Corp Org Build</div>
+      <div class="project-desc">Full Salesforce Sales Cloud org from scratch — 15+ custom objects, Profiles, Permission Sets, Sharing Rules, email automation via Flows, field update Process Builder, and custom LWC components with Lightning App.</div>
+      <div class="project-tech">
+        <span class="tech-tag">Sales Cloud</span><span class="tech-tag">LWC</span><span class="tech-tag">Flows</span><span class="tech-tag">Security</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certifications">
+  <div class="certifications-inner">
+    <div class="section-tag">Credentials</div>
+    <h2 class="section-title">Certifications & Achievements</h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon-lg" style="background:rgba(79,142,247,0.12);color:var(--accent)">PD1</div>
+        <div class="cert-name">Platform Developer I</div>
+        <div class="cert-id">ID: 3199777</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-lg" style="background:rgba(124,92,252,0.12);color:var(--accent2)">DC</div>
+        <div class="cert-name">Data Cloud Consultant</div>
+        <div class="cert-id">ID: 5665378</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-lg" style="background:rgba(0,212,170,0.12);color:var(--accent3)">AI</div>
+        <div class="cert-name">AI Associate</div>
+        <div class="cert-id">ID: 5631713</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-lg" style="background:rgba(255,193,7,0.12);color:#ffc107">★★</div>
+        <div class="cert-name">Double Star Ranger</div>
+        <div class="cert-id">103,275 pts · 15X Super Badges</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-glow"></div>
+  <div class="section-tag" style="justify-content:center">Get In Touch</div>
+  <h2>Let's build something<br>great together</h2>
+  <p>I'm open to Salesforce Developer, Consultant, and Technical Lead opportunities. If you have a challenging project or an exciting role, I'd love to hear from you.</p>
+  <div class="contact-links">
+    <a href="mailto:mandarrahate.sfdc@gmail.com" class="contact-link primary">✉ mandarrahate.sfdc@gmail.com</a>
+    <a href="http://www.linkedin.com/in/mandarrahate" target="_blank" class="contact-link secondary">LinkedIn →</a>
+    <a href="https://www.salesforce.com/trailblazer/mrahate1" target="_blank" class="contact-link secondary">Trailhead →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Mandar Rahate</span>
+  <span>Salesforce Developer · Nagpur, India</span>
+  <span>+91 7066024316</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1.8)'; ring.style.width = '50px'; ring.style.height = '50px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item').forEach((el, i) => { el.dataset.delay = i * 120; observer.observe(el); });
+  document.querySelectorAll('.project-card').forEach((el, i) => { el.dataset.delay = i * 80; observer.observe(el); });
+  document.querySelectorAll('.cert-card').forEach((el, i) => { el.dataset.delay = i * 80; observer.observe(el); });
+</script>
+</body>
+</html>
