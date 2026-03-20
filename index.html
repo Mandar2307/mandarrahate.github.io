@@ -377,6 +377,73 @@
     color: var(--text3); font-size: 0.8rem;
   }
 
+
+  /* GITHUB SECTION */
+  .github-section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .github-inner { max-width: 1200px; margin: 0 auto; }
+  .github-sub { color: var(--text2); font-size: 1rem; font-weight: 300; margin-bottom: 3rem; max-width: 560px; line-height: 1.7; }
+  .github-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .github-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .github-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(79,142,247,0.05), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .github-card:hover { border-color: rgba(79,142,247,0.4); box-shadow: 0 8px 32px rgba(79,142,247,0.1); }
+  .github-card:hover::before { opacity: 1; }
+  .github-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .github-icon { color: var(--text2); display: flex; align-items: center; }
+  .github-link-btn {
+    padding: 0.35rem 0.9rem;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    border-radius: 6px;
+    font-size: 0.78rem; color: var(--accent);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .github-link-btn:hover { background: var(--accent); color: #fff; }
+  .github-repo-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .github-repo-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.65; font-weight: 300; margin-bottom: 1.25rem; }
+  .github-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .github-tag {
+    padding: 0.2rem 0.65rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.72rem; color: var(--text3);
+  }
+  .github-stats { font-size: 0.75rem; color: var(--text3); display: flex; gap: 0.5rem; align-items: center; }
+  .project-github-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgba(79,142,247,0.25);
+    border-radius: 6px;
+    transition: all 0.2s;
+    background: rgba(79,142,247,0.05);
+  }
+  .project-github-link:hover { background: var(--accent); color: #fff; }
+  @media (max-width: 900px) {
+    .github-section { padding: 4rem 1.5rem; }
+    .github-grid { grid-template-columns: 1fr; }
+  }
+
   /* SCROLLBAR */
   ::-webkit-scrollbar { width: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
@@ -412,9 +479,11 @@
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#github">GitHub</a></li>
     <li><a href="#certifications">Certifications</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <a href="https://github.com/Mandar2307" target="_blank" class="nav-cta" style="margin-right:0.5rem">GitHub ↗</a>
   <a href="mailto:mandarrahate.sfdc@gmail.com" class="nav-cta">Hire Me</a>
 </nav>
 
@@ -430,6 +499,7 @@
     </p>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="https://github.com/Mandar2307" target="_blank" class="btn-secondary">GitHub Repos ↗</a>
       <a href="#contact" class="btn-secondary">Get In Touch</a>
     </div>
     <div class="hero-stats">
@@ -624,6 +694,92 @@
       </div>
     </div>
 
+    <div class="project-card">
+      <div class="project-domain">Personal Project · LWC</div>
+      <div class="project-name">LWC Component Library</div>
+      <div class="project-desc">6 reusable Lightning Web Components — Custom Toast, Search with Debounce, Sortable Data Table, Record Picker, Progress Bar, and Confirm Modal. Fully deployable to any Salesforce org via SFDX.</div>
+      <div class="project-tech">
+        <span class="tech-tag">LWC</span><span class="tech-tag">Apex</span><span class="tech-tag">SOSL</span><span class="tech-tag">CustomEvent</span><span class="tech-tag">GitHub</span>
+      </div>
+      <a href="https://github.com/Mandar2307/lwc-component-library" target="_blank" class="project-github-link">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-domain">Personal Project · Healthcare</div>
+      <div class="project-name">Patient Health Tracker</div>
+      <div class="project-desc">Full Salesforce healthcare app — patient registration, appointment booking, treatment & medicine tracking, Schedulable Apex email reminders, Visualforce PDF report, and LWC dashboard with charts.</div>
+      <div class="project-tech">
+        <span class="tech-tag">LWC</span><span class="tech-tag">Apex</span><span class="tech-tag">Schedulable</span><span class="tech-tag">Visualforce</span><span class="tech-tag">GitHub</span>
+      </div>
+      <a href="https://github.com/Mandar2307/patient-health-tracker" target="_blank" class="project-github-link">View on GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- GITHUB -->
+<section class="github-section" id="github">
+  <div class="github-inner">
+    <div class="section-tag">Open Source</div>
+    <h2 class="section-title">GitHub Projects</h2>
+    <p class="github-sub">Personal Salesforce projects built to showcase real skills — fully coded, documented, and deployable to any org.</p>
+    <div class="github-grid">
+
+      <div class="github-card">
+        <div class="github-card-top">
+          <div class="github-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <a href="https://github.com/Mandar2307/lwc-component-library" target="_blank" class="github-link-btn">View Repo ↗</a>
+        </div>
+        <div class="github-repo-name">lwc-component-library</div>
+        <div class="github-repo-desc">6 reusable Lightning Web Components built for Salesforce — Custom Toast, Search with Debounce, Sortable Table, Record Picker, Progress Bar, and Confirm Modal. Each component is production-ready and deployable via Salesforce CLI.</div>
+        <div class="github-tags">
+          <span class="github-tag">LWC</span>
+          <span class="github-tag">JavaScript</span>
+          <span class="github-tag">Apex</span>
+          <span class="github-tag">SOSL</span>
+          <span class="github-tag">Salesforce</span>
+        </div>
+        <div class="github-stats">
+          <span>6 Components</span>
+          <span>·</span>
+          <span>Salesforce CLI Ready</span>
+          <span>·</span>
+          <span>Public</span>
+        </div>
+      </div>
+
+      <div class="github-card">
+        <div class="github-card-top">
+          <div class="github-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </div>
+          <a href="https://github.com/Mandar2307/patient-health-tracker" target="_blank" class="github-link-btn">View Repo ↗</a>
+        </div>
+        <div class="github-repo-name">patient-health-tracker</div>
+        <div class="github-repo-desc">Complete Salesforce healthcare app — patient registration, appointment booking, treatment & medicine tracking, Schedulable Apex email reminders, Visualforce PDF health report, and an LWC operations dashboard with Chart.js charts.</div>
+        <div class="github-tags">
+          <span class="github-tag">LWC</span>
+          <span class="github-tag">Apex</span>
+          <span class="github-tag">Visualforce</span>
+          <span class="github-tag">Schedulable</span>
+          <span class="github-tag">Healthcare</span>
+        </div>
+        <div class="github-stats">
+          <span>4 LWC Components</span>
+          <span>·</span>
+          <span>3 Apex Classes</span>
+          <span>·</span>
+          <span>VF PDF Report</span>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="https://github.com/Mandar2307" target="_blank" class="btn-primary" style="display:inline-flex">View All Repos on GitHub ↗</a>
+    </div>
   </div>
 </section>
 
@@ -666,6 +822,7 @@
   <div class="contact-links">
     <a href="mailto:mandarrahate.sfdc@gmail.com" class="contact-link primary">✉ mandarrahate.sfdc@gmail.com</a>
     <a href="http://www.linkedin.com/in/mandarrahate" target="_blank" class="contact-link secondary">LinkedIn →</a>
+    <a href="https://github.com/Mandar2307" target="_blank" class="contact-link secondary">GitHub →</a>
     <a href="https://www.salesforce.com/trailblazer/mrahate1" target="_blank" class="contact-link secondary">Trailhead →</a>
   </div>
 </section>
@@ -674,7 +831,7 @@
 <footer>
   <span>© 2025 Mandar Rahate</span>
   <span>Salesforce Developer · Nagpur, India</span>
-  <span>+91 7066024316</span>
+  <a href="https://github.com/Mandar2307" target="_blank" style="color:var(--text3);text-decoration:none;font-size:0.8rem">GitHub: Mandar2307 ↗</a>
 </footer>
 
 <script>
